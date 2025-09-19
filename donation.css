@@ -1,0 +1,284 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Body styling */
+body {
+    background: linear-gradient(135deg, #0D1B2A, #1B263B);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #1E90FF;  
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    animation: fadeInDown 1s ease-out;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    color: #E0E0E0;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Payment Box */
+.payment-box {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    color: #000;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    text-align: center;
+    animation: fadeInUp 1.2s ease-out;
+    position: relative;
+}
+
+.payment-box h2 {
+    color: #1E90FF;
+    margin-bottom: 1rem;
+}
+
+.payment-box p {
+    font-size: 1.2rem;
+    margin: 0.8rem 0;
+}
+
+.payment-box .highlight {
+    color: #1E90FF;
+    font-weight: bold;
+}
+
+/* Copy button */
+.copy-btn {
+    background: #1E90FF;
+    color: #fff;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    margin-left: 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.copy-btn:hover {
+    background: #0a65c7;
+    transform: scale(1.05);
+}
+
+/* Copy message */
+#copy-message {
+    display: none;
+    margin-top: 1rem;
+    color: #1E90FF;
+    font-weight: bold;
+    font-size: 1rem;
+    animation: fadeInOut 2s ease forwards;
+}
+
+@keyframes fadeInOut {
+    0% {opacity: 0;}
+    20% {opacity: 1;}
+    80% {opacity: 1;}
+    100% {opacity: 0;}
+}
+
+/* Steps Section */
+.steps-section {
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.steps-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #E0E0E0;
+}
+
+.steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.step {
+    background: #ffffff;
+    color: #000;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+}
+
+.step-number {
+    background: #1E90FF; 
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+}
+
+.step-text {
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+/* Donate button */
+.donate-btn {
+    display: block;
+    margin: 3rem auto;
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    background: #1E90FF;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: bounce 2s infinite;
+}
+
+.donate-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 1rem;
+    color: #E0E0E0;
+    background: rgba(0,0,0,0.4);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pulse {
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+}
+
+@keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+
+
+/* Navbar */
+.navbar {
+  background: #1e3a8a; /* Deep navy blue */
+  color: white;
+  padding: 0.3rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+ display: flex;
+  align-items: center; /* vertically centers logo with text */
+  justify-content: flex-start;
+  gap: 10px; /* space between logo and text */
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.logo-img {
+  width: 90px; /* smaller, balanced size */
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .navbar .logo {
+    margin-left: 0;   /* remove any default margins */
+    justify-content: flex-start; /* align items to far left */
+  }
+
+  .navbar {
+    padding: 1rem; /* reduce padding on mobile */
+  }
+}
+
+/* Make logo text smaller on mobile */
+@media (max-width: 768px) {
+  .navbar .logo {
+    font-size: 0.5rem; /* smaller for phones */
+  }
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00c6ff; /* Light blue highlight */
+}
+
+

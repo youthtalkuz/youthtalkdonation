@@ -1,0 +1,845 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #e6f0ff; /* Soft light blue */
+  color: #222; /* Dark text for readability */
+  line-height: 1.6;
+}
+
+
+
+/* Navbar */
+.navbar {
+  background: #1e3a8a; /* Deep navy blue */
+  color: white;
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center; /* vertically centers logo with text */
+  justify-content: flex-start;
+  gap: 10px; /* space between logo and text */
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+}
+
+
+@media (max-width: 768px) {
+  .navbar .logo {
+    margin-left: 0;   /* remove any default margins */
+    justify-content: flex-start; /* align items to far left */
+  }
+
+  .navbar {
+    padding: 1rem; /* reduce padding on mobile */
+  }
+}
+
+/* Make logo text smaller on mobile */
+@media (max-width: 768px) {
+  .navbar .logo {
+    font-size: 0.5rem; /* smaller for phones */
+  }
+}
+
+
+.logo-img {
+  width: 90px; /* smaller, balanced size */
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.1); /* slight zoom on hover for interactivity */
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00c6ff; /* Light blue highlight */
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(30, 58, 138, 0.7), rgba(30, 58, 138, 0.7)),
+    url('images/hero-bg.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+
+  border-radius: 10px; /* rounds the container edges */
+  overflow: hidden;    /* ensures background stays inside rounded corners */
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  animation: fadeIn 2s;
+  color: #fff;
+}
+
+.hero p {
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.donate-btn {
+  display: inline-block;             /* makes <a> look like a button */
+  padding: 12px 25px;
+  background: #007bff;               /* Primary blue */
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+  font-weight: bold;
+  text-decoration: none !important;  /* 🔥 force remove underline */
+  margin-bottom: 80px;               /* 🔼 move closer to headline */
+  transform: translateY(-15px);      /* 🔼 lift upwards */
+}
+
+.donate-btn:hover {
+  background: #0056b3;
+  transform: translateY(-15px) scale(1.05); /* keep upward shift on hover */
+}
+
+
+/* Donation Progress */
+.donation-section {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.donation-section h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #0d1b4c; /* Dark navy for readability */
+  margin-bottom: 1rem;
+}
+
+.progress-container {
+  width: 50%;
+  height: 8px; /* Compact */
+  margin: 0.8rem auto 2rem;
+  background: #ddd;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  border-radius: 8px;
+  transition: width 2s ease-in-out;
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 20px 20px;
+  animation: move 2s linear infinite;
+}
+
+#progress-text {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0d1b4c; /* Visible on cream */
+}
+
+/* Progress Bar Checkpoints */
+.progress-checkpoint {
+  position: absolute;
+  top: -22px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #007bff;
+}
+.c25 { left: 23%; }
+.c50 { left: 48%; }
+.c75 { left: 73%; }
+.c100 { left: 95%; }
+
+/* Donation Info - Small Square Boxes */
+.donation-info {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.2rem;
+  flex-wrap: nowrap;
+  margin-top: 2rem;
+}
+
+.info-box {
+  width: 30%;
+  height: 200px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  border-radius: 15px;
+  padding: 1rem;
+  text-align: center;
+  color: white;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.info-box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  color: #fff;
+}
+
+.info-box p {
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.info-box:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #00c6ff, #007bff);
+}
+
+.copy-btn {
+  margin-top: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #fff;
+  color: #007bff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.copy-btn:hover {
+  background: #e0f0ff;
+  transform: scale(1.05);
+}
+
+/* Share This Cause Box */
+.share-box {
+  max-width: 420px;
+  margin: 2.5rem auto;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  padding: 1.5rem 1rem;
+  border-radius: 15px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.share-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.share-box p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+  color: #fff;
+}
+
+.share-input-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.share-input-container input {
+  width: 250px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.share-input-container button {
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: white;
+  color: #007bff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.share-input-container button:hover {
+  background: #e0f0ff;
+  transform: scale(1.05);
+}
+
+.share-box:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+#copy-message {
+  display: none;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #ffeb3b;
+  font-weight: bold;
+}
+
+/* Slider */
+.slider {
+  width: 100%;
+  overflow: hidden;
+  margin: 3rem 0;
+  position: relative;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.slides {
+  display: flex;
+  width: 400%;
+  animation: slide 40s infinite linear;
+}
+
+.slides img {
+  width: 25%;
+  height: 450px;
+  object-fit: cover;
+  flex-shrink: 0;
+  transition: transform 0.5s ease;
+  filter: brightness(0.9);
+}
+
+.slides img:hover {
+  transform: scale(1.03);
+  filter: brightness(1);
+  z-index: 2;
+}
+
+/* Mission Page - Modern Update */
+.mission {
+  padding: 6rem 2rem;
+  max-width: 1000px;
+  margin-top: 4rem;
+  margin-left: auto;
+  margin-right: auto;
+
+  text-align: center;
+  background: linear-gradient(to bottom right, #eef4ff, #ffffff);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.mission h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: #1e3a8a;
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 1px;
+  animation: fadeInDown 1s ease forwards;
+}
+
+.mission h1::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  border-radius: 2px;
+}
+
+.mission p {
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #333;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+/* Optional: Add a subtle underline animation on hover for paragraphs */
+.mission p:hover {
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+/* Fade-in animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+
+
+footer {
+  background: #1e528a;
+  color: white;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+  position: relative;
+  min-height: 120px;
+}
+
+/* Container for footer content */
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Contact info at bottom left */
+.footer-contact {
+  position: absolute;
+  bottom: 20px; /* increased spacing from bottom */
+  left: 30px;   /* increased spacing from left edge */
+  font-size: 0.85rem;
+  color: #ffffffcc; /* slightly transparent white */
+  white-space: nowrap;
+}
+
+/* Center logo */
+footer .logo {
+  display: block;        
+  margin: 1rem auto 0;  
+  text-align: center;    
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 90px; 
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.1);
+}
+
+/* Developer credit at bottom right */
+.developer-credit {
+  position: absolute;
+  bottom: 20px; /* moved slightly higher */
+  right: 30px;  /* moved further from edge/logo */
+  font-size: 0.85rem;
+  color: #ffffffcc;
+  white-space: nowrap;  
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 600px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    position: static;
+  }
+
+  .footer-contact,
+  .developer-credit {
+    position: static;
+    text-align: center;
+    margin: 5px 0;
+  }
+
+  footer .logo {
+    margin: 0;
+  }
+}
+
+
+
+
+/* Animations */
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes move {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slides img { height: 350px; }
+  .hero h1 { font-size: 2.2rem; }
+  .donation-info { flex-wrap: wrap; }
+  .info-box { width: 100%; height: 160px; }
+}
+
+
+
+/* About Event Section */
+.about-event {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  background: #e8f0ff; /* very light blue for the section */
+}
+
+.event-card {
+  background: #ffffff; /* light cream/white for the card */
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #0d1b4c; /* dark text for readability */
+}
+
+.event-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.event-card h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #0d1b4c;
+  position: relative;
+}
+
+.event-card h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #007bff; /* small blue underline */
+  margin: 0.6rem auto 1.5rem;
+  border-radius: 2px;
+}
+
+/* Inner Boxes for Location and Time */
+.event-details {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.event-details .info-box-small {
+  background: #007bff; /* bright blue */
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 15px;
+  min-width: 150px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-details .info-box-small:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.event-details .info-box-small h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.event-details .info-box-small p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Mission Statement */
+.event-mission {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #0d1b4c;
+  margin-top: 1rem;
+}
+
+
+.hero {
+  background: url("images/hero-bg.jpg") no-repeat center center/cover;
+  min-height: 100vh;              /* full screen height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;                   /* make text readable */
+  position: relative;
+}
+
+/* optional dark overlay for readability */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; /* keeps text above overlay */
+  max-width: 800px;
+  padding: 20px;
+}
+
+
+.about-event {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.event-card {
+  max-width: 900px;
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.event-image {
+  margin-bottom: 20px;
+}
+
+.event-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+/* Progress Text Styling */
+#progress-text {
+  margin-top: 0.3rem; /* lowered from 0.8rem */
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  background-clip: text;          
+  -webkit-background-clip: text;  
+  color: transparent;
+  display: inline-block;
+  animation: pulseGlow 2s infinite;
+  letter-spacing: 0.5px;
+  transform: translateY(-20px); /* lifts text slightly */
+}
+
+/* Glowing animation */
+@keyframes pulseGlow {
+  0% { text-shadow: 0 0 5px rgba(0, 198, 255, 0.6); }
+  50% { text-shadow: 0 0 15px rgba(0, 198, 255, 0.9); }
+  100% { text-shadow: 0 0 5px rgba(0, 198, 255, 0.6); }
+}
+
+
+/* Things To Donate Section */
+.donate-things {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 4rem auto 6rem;
+  text-align: center;
+  background: linear-gradient(to right, #eef4ff, #ffffff);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.donate-things h2 {
+  font-size: 2.8rem;
+  color: #1e3a8a;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+}
+
+.donate-things h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  border-radius: 2px;
+}
+
+.donate-things .donate-subtitle {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 3rem;
+}
+
+.donate-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+
+.donate-card {
+  flex: 1 1 160px;
+  max-width: 200px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: white;
+  border-radius: 15px;
+  padding: 2rem 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+} 
+
+.donate-card img {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+  object-fit: fill;
+  border-radius: 10px;
+}
+
+.donate-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+
+
+.donate-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #00c6ff, #007bff);
+} 
+
+/* Responsive */
+@media (max-width: 768px) {
+  .donate-items {
+    gap: 1rem;
+  }
+  
+  .donate-card {
+    flex: 1 1 45%;
+    max-width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+  .donate-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+

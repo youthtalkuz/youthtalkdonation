@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now</title>
+    <link rel="stylesheet" href="donation.css">
+</head>
+<body>
+
+     <!-- Navigation -->
+  <nav class="navbar">
+     <div class="logo">
+      <img src="images/white_logo.jpg" alt="YouthTalk Logo" class="logo-img">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="mission.html">Our Mission</a></li>
+      <li><a href="donation_details.html">Donate Now</a></li>
+
+    </ul>
+
+
+  </nav>
+
+    <header>
+        <h1>Support Our Cause</h1>
+        <p>Your donation can make a difference!</p>
+    </header>
+
+    <main>
+        <!-- Payment Info Box -->
+        <section class="payment-box">
+            <h2>Donation Details</h2>
+            <p>
+                <strong>EcoCash Number:</strong> 
+                <span id="ecocash-number" class="highlight">0788891013</span>
+                <button class="copy-btn" onclick="copyNumber()">📋 Copy</button>
+            </p>
+            <p><strong>Name Appearing:</strong> <span class="highlight">Tanyaradzwa Chikwepa</span></p>
+            <div id="copy-message">Number copied!</div>
+        </section>
+
+        <!-- Steps -->
+        <section class="steps-section">
+            <h2>How to Donate via EcoCash</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Dial <strong>*151#</strong></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Select <strong>Send Money</strong></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Enter the EcoCash number above</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Enter donation amount</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Enter your EcoCash PIN to confirm</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Button -->
+        <button class="donate-btn">Donate Now</button>
+    </main>
+
+    <footer>
+        <p>Thank you for supporting our campaign!</p>
+    </footer>
+
+    <script src="donations.js"></script>
+</body>
+</html>
